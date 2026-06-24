@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <link rel="icon" type="image/png" href="GT2RS.jpg">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mode Examen - Code de la Route</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="test-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html">Accueil</a>
+        <a href="test2.html">Test</a>
+        <a href="stats.html">Statistiques</a>
+    </nav>
+
+    <!-- MINUTEUR -->
+    <div class="exam-top">
+        <h2>🕒 Temps restant</h2>
+        <div class="timer-display" id="timer">120</div>
+    </div>
+
+    <main class="exam-main">
+
+        <!-- QUESTION -->
+        <div class="exam-question">
+            <h2>❓ Question</h2>
+            <p class="question-text">Chargement...</p>
+        <!-- ICI ! L'image de la question -->
+    <img id="question-image" class="question-image" src="" style="display:none;">
+        
+        </div>
+
+        <!-- RÉPONSES -->
+        <div class="exam-answers">
+            <button class="answer-btn"></button>
+            <button class="answer-btn"></button>
+            <button class="answer-btn"></button>
+            <button class="answer-btn"></button>
+        </div>
+
+        <!-- PROGRESSION -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <p class="progress-text">
+            Question <span id="current-question">1</span> / <span id="total-questions">40</span>
+        </p>
+
+    </main>
+
+    <footer>
+        <p>© 2026 - Révisions Code de la Route</p>
+    </footer>
+
+<!-- ========================= -->
+<!-- ======= SCRIPT JS ======= -->
+<!-- ========================= -->
+
+<script>
+/* --------------------------
+   MINUTEUR 30 SECONDES
+--------------------------- */
+
+
+
+let timeLeft = 120;
+const timerDisplay = document.getElementById("timer");
+
+function updateTimer() {
+    if (timeLeft <= 0) {
+        timerDisplay.textContent = "Temps écoulé !";
+        clearInterval(timerInterval);
+        endExam();
+        return;
+    }
+
+    timerDisplay.textContent = timeLeft;
+
+    if (timeLeft <= 10) {
+        timerDisplay.style.color = "#ff4747";
+    }
+
+    timeLeft--;
+}
+
+const timerInterval = setInterval(updateTimer, 1000);
+
+
+/* --------------------------
+   QUESTIONS (40)
+--------------------------- */
+const questions = [
+    {
+        question: "À l’approche d’un passage piéton, que dois‑je faire ?",
+        answers: ["Accélérer", "Klaxonner", "Ralentir et être prêt à s’arrêter", "Passer sans changer ma vitesse"],
+        correct: 2
+    },
+    {
+        question: "Ce panneau indique :",
+        image: "panneaux/B21a.png",
+        answers: ["Interdiction de tourner à droite", "Obligation de tourner à droite", "Virage dangereux", "Priorité à droite"],
+        correct: 1
+    },
+    {
+        question: "Sur autoroute, la vitesse maximale est :",
+        answers: ["110 km/h", "120 km/h", "130 km/h", "140 km/h"],
+        correct: 2
+    },
+    {
+        question: "En cas de pluie, la distance de sécurité doit être :",
+        answers: ["Divisée par 2", "Multipliée par 2", "Multipliée par 3", "Identique"],
+        correct: 1
+    },
+    {
+        question: "Une ligne continue signifie :",
+        answers: ["Interdiction de dépasser", "Dépassement autorisé", "Stationnement autorisé", "Route prioritaire"],
+        correct: 0
+    },
+    {
+        question: "À un rond‑point, qui est prioritaire ?",
+        answers: ["Ceux qui entrent", "Ceux déjà engagés", "Les piétons", "Personne"],
+        correct: 1
+    },
+    {
+        question: "Ce panneau annonce :",
+        image: "panneaux/AB3a.png",
+        answers: ["Stop", "Cédez‑le‑passage", "Priorité ponctuelle", "Fin de priorité"],
+        correct: 1
+    },
+    {
+        question: "En agglomération, la vitesse maximale est :",
+        answers: ["30 km/h", "50 km/h", "70 km/h", "90 km/h"],
+        correct: 1
+    },
+    {
+        question: "Quand allumer les feux de croisement ?",
+        answers: ["Uniquement la nuit", "Visibilité insuffisante", "Seulement pluie", "Jamais"],
+        correct: 1
+    },
+    {
+        question: "Un panneau triangulaire indique :",
+        answers: ["Obligation", "Interdiction", "Danger", "Indication"],
+        correct: 2
+    },
+
+    {
+        question: "Avant de dépasser, je dois :",
+        answers: ["Regarder rétros", "Mettre clignotant", "Vérifier angle mort", "Tout"],
+        correct: 3
+    },
+    {
+        question: "Ce panneau indique :",
+        image: "panneaux/AB6.png",
+        answers: ["Route prioritaire", "Fin de priorité", "Cédez‑le‑passage", "Stop"],
+        correct: 0
+    },
+    {
+        question: "Je peux dépasser :",
+        answers: ["Même si une voiture arrive", "Si la voie est libre", "Uniquement en montée", "Jamais"],
+        correct: 1
+    },
+    {
+        question: "En cas de brouillard, j’allume :",
+        answers: ["Feux de route", "Feux de croisement", "Feux brouillard avant", "Feux brouillard arrière"],
+        correct: 2
+    },
+    {
+        question: "Ce panneau indique :",
+        image: "panneaux/B31.png",
+        answers: ["Interdiction dépasser", "Fin interdiction de dépasser", "Route glissante", "Chaussée déformée"],
+        correct: 1
+    },
+    {
+        question: "Un piéton s’engage :",
+        answers: ["Je ralentis", "Je m’arrête", "Je klaxonne", "Je continue"],
+        correct: 1
+    },
+    {
+        question: "La ceinture est obligatoire :",
+        answers: ["Avant", "Autoroute", "Avant + arrière", "Adultes seulement"],
+        correct: 2
+    },
+    {
+        question: "Ce panneau indique :",
+        image: "panneaux/B30.png",
+        answers: ["Zone 30", "Limitation 50", "Limitation 70", "Limitation 90"],
+        correct: 0
+    },
+    {
+        question: "Feux de détresse :",
+        answers: ["Pour remercier", "Ralentissement brutal", "Pour se garer", "Jamais"],
+        correct: 1
+    },
+    {
+        question: "Un panneau bleu rond indique :",
+        answers: ["Danger", "Obligation", "Interdiction", "Fin limitation"],
+        correct: 1
+    },
+
+    {
+        question: "En cas d’accident :",
+        answers: ["Sécuriser, alerter, secourir", "Secourir d’abord", "Alerter d’abord", "Rien"],
+        correct: 0
+    },
+    {
+        question: "Ce panneau indique :",
+        image: "panneaux/A14.png",
+        answers: ["Route glissante", "Chaussée déformée", "Virage dangereux", "Descente"],
+        correct: 0
+    },
+    {
+        question: "Sur autoroute, je m’arrête :",
+        answers: ["BAU", "Voie droite", "Aire de repos", "Où je veux"],
+        correct: 2
+    },
+    {
+        question: "Téléphoner en conduisant :",
+        answers: ["Oui avec kit mains libres", "Oui sans kit", "Non jamais", "Au feu rouge"],
+        correct: 0
+    },
+    {
+        question: "Ce panneau indique :",
+        image: "panneaux/B21b.png",
+        answers: ["Interdiction gauche", "Obligation gauche", "Fin interdiction", "Route barrée"],
+        correct: 1
+    },
+    {
+        question: "Feu orange :",
+        answers: ["Toujours stop", "Si possible en sécurité", "Jamais", "La nuit seulement"],
+        correct: 1
+    },
+    {
+        question: "Ce panneau indique :",
+        image: "panneaux/B6a.png",
+        answers: ["Stationnement interdit", "Arrêt interdit", "Fin interdiction", "Zone bleue"],
+        correct: 0
+    },
+    {
+        question: "Pression des pneus :",
+        answers: ["À chaud", "À froid", "Après long trajet", "Avant contrôle"],
+        correct: 1
+    },
+    {
+        question: "Ce panneau indique :",
+        image: "panneaux/AB7.png",
+        answers: ["Route prioritaire", "Fin priorité", "Cédez", "Stop"],
+        correct: 1
+    },
+    {
+        question: "En cas de pluie :",
+        answers: ["Feux route", "Feux croisement", "Feux brouillard arrière", "Aucun"],
+        correct: 1
+    },
+
+    {
+    question: "Sur autoroute, quelle est la vitesse minimale sur la voie de gauche ?",
+    answers: ["50 km/h", "60 km/h", "80 km/h", "Aucune vitesse minimale"],
+    correct: 3
+    },
+{
+    question: "Quand dois‑je utiliser les feux de route ?",
+    answers: ["En ville", "Sur route non éclairée", "Sous la pluie", "Jamais"],
+    correct: 1
+},
+{
+    question: "Que signifie une ligne discontinue ?",
+    answers: ["Interdiction de dépasser", "Dépassement autorisé", "Route prioritaire", "Voie réservée"],
+    correct: 1
+},
+{
+    question: "À quoi sert l’ABS ?",
+    answers: ["Réduire la consommation", "Empêcher le blocage des roues", "Accélérer plus vite", "Stabiliser en virage"],
+    correct: 1
+},
+{
+    question: "Quand dois‑je mettre mon clignotant ?",
+    answers: ["Uniquement pour dépasser", "Uniquement pour tourner", "À chaque changement de direction ou de voie", "Jamais"],
+    correct: 2
+},
+{
+    question: "Que faire si un véhicule arrive en face sur une route étroite ?",
+    answers: ["Accélérer", "Klaxonner", "Ralentir et serrer à droite", "S’arrêter au milieu"],
+    correct: 2
+},
+{
+    question: "Que risque‑t‑on en utilisant un téléphone en conduisant ?",
+    answers: ["Une amende", "Un retrait de points", "Un accident", "Tout"],
+    correct: 3
+},
+{
+    question: "Quand utiliser les feux de brouillard arrière ?",
+    answers: ["En cas de forte pluie", "En cas de brouillard dense", "En ville", "La nuit sur autoroute"],
+    correct: 1
+},
+{
+    question: "Que signifie un marquage au sol en zigzag près d’un passage piéton ?",
+    answers: ["Stationnement autorisé", "Interdiction de stationner", "Voie bus", "Zone 30"],
+    correct: 1
+},
+{
+    question: "Que dois‑je faire avant d’ouvrir ma portière ?",
+    answers: ["Rien", "Regarder dans le rétro", "Regarder rétro + angle mort", "Klaxonner"],
+    correct: 2
+}
+
+
+
+    
+];
+
+
+
+/* --------------------------
+   AFFICHAGE DES QUESTIONS
+--------------------------- */
+let currentQuestion = 0;
+let score = 0;
+let userAnswers = [];
+
+function loadQuestion() {
+    const q = questions[currentQuestion];
+
+    document.querySelector(".question-text").textContent = q.question;
+
+    const buttons = document.querySelectorAll(".answer-btn");
+    buttons.forEach((btn, i) => {
+        btn.textContent = q.answers[i];
+        btn.onclick = () => checkAnswer(i);
+    });
+
+    document.getElementById("current-question").textContent = currentQuestion + 1;
+    document.getElementById("total-questions").textContent = questions.length;
+
+    const progressPercent = (currentQuestion / questions.length) * 100;
+    document.getElementById("progress-bar").style.width = progressPercent + "%";
+
+const img = document.getElementById("question-image");
+
+if (q.image) {
+    img.src = q.image;
+    img.style.display = "block";
+} else {
+    img.style.display = "none";
+}
+
+}
+
+function checkAnswer(selected) {
+
+    // On enregistre la réponse du joueur
+    userAnswers[currentQuestion] = selected;
+
+    const correct = questions[currentQuestion].correct;
+
+    if (selected === correct) {
+        score++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        endExam();
+    }
+}
+
+
+
+
+/* --------------------------
+   ÉCRAN FINAL
+--------------------------- */
+function endExam() {
+    // Déterminer si l'examen est réussi
+    const passed = score >= 35;
+
+    // Charger l'historique existant
+    let results = JSON.parse(localStorage.getItem("examResults")) || [];
+
+    // Ajouter le nouvel examen
+    results.push({
+        score: score,
+        passed: passed
+    });
+
+    // Sauvegarder
+    localStorage.setItem("examResults", JSON.stringify(results));
+localStorage.setItem("lastExamQuestions", JSON.stringify(questions));
+localStorage.setItem("lastExamAnswers", JSON.stringify(userAnswers));
+
+    // Affichage de l'écran final
+    document.querySelector(".exam-main").innerHTML = `
+        <div class="final-screen">
+            <h2>C'est fini !</h2>
+            <p>Tu as obtenu :</p>
+            <h1>${score} / ${questions.length}</h1>
+
+            <p class="final-message">
+                ${passed ? "Bravo ! Examen réussi 🚗🔥" :
+                "Examen non réussi, continue à t'entraîner 💪"}
+            </p>
+
+            <a href="test2.html" class="retry-btn">Revenir au menu</a>
+            <a href="corrections.html" class="retry-btn" style="background:#444;">Réponses aux questions</a>
+        
+        
+        
+        
+            </div>
+    `;
+}
+
+
+  
+loadQuestion();
+</script>
+
+<button id="randomTestBtn" style="
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 10px;
+    padding: 5px 8px;
+    opacity: 0.4;
+    background: #444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+">
+    RANDOMTEST
+</button>
+
+
+<script src="script.js"></script>
+</body>
+
+
+
+</html>

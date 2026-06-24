@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="icon" type="image/png" href="GT2RS.jpg">
+    <link rel="icon" type="image/png" href="GT2RS.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques - Code de la Route</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="test-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html">Accueil</a>
+        <a href="test2.html">Test</a>
+        <a href="stats.html">Statistiques</a>
+    </nav>
+
+    <header class="stats-header">
+        <h1>Statistiques</h1>
+        <p>Analyse de tes performances</p>
+    </header>
+
+    <main class="stats-container">
+
+        <!-- 3 CARTES DE STATISTIQUES -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h2>Score moyen</h2>
+                <p class="stat-value" id="avg-score">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>Taux de réussite</h2>
+                <p class="stat-value" id="success-rate">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>Examens réalisés</h2>
+                <p class="stat-value" id="exam-count">—</p>
+            </div>
+        </div>
+
+        <!-- GRAPHIQUE (placeholder) -->
+        <div class="stats-graph">
+            <h2>Historique des scores</h2>
+            <canvas id="scoreChart" width="400" height="200"></canvas>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 - Révisions Code de la Route</p>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+
+<script>
+    // Charger les résultats
+    const results = JSON.parse(localStorage.getItem("examResults")) || [];
+
+    // Sélecteurs
+    const avgScoreEl = document.getElementById("avg-score");
+    const successRateEl = document.getElementById("success-rate");
+    const examCountEl = document.getElementById("exam-count");
+
+    // Nombre d'examens
+    const examCount = results.length;
+    examCountEl.textContent = examCount;
+
+    if (examCount > 0) {
+        // Score moyen
+        const totalScore = results.reduce((sum, r) => sum + r.score, 0);
+        const avgScore = (totalScore / examCount).toFixed(1);
+        avgScoreEl.textContent = avgScore + " / 40";
+
+        // Taux de réussite
+        const passedCount = results.filter(r => r.passed).length;
+        const successRate = Math.round((passedCount / examCount) * 100);
+        successRateEl.textContent = successRate + "%";
+    } else {
+        avgScoreEl.textContent = "—";
+        successRateEl.textContent = "—";
+    }
+</script>
+
+<script>
+
+
+/* ---------------------------
+       POUR CLEAR LA MEMOIRE DES STATS
+       localStorage.clear()
+    ---------------------------- */
+
+
+
+
+
+
+
+
+    /* ---------------------------
+       GRAPHIQUE DES SCORES
+    ---------------------------- */
+
+    const ctx = document.getElementById('scoreChart').getContext('2d');
+
+    const labels = results.map((r, i) => "Examen " + (i + 1));
+    const data = results.map(r => r.score);
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Score obtenu',
+                data: data,
+                borderColor: '#ff4747',
+                backgroundColor: 'rgba(255, 71, 71, 0.3)',
+                borderWidth: 2,
+                tension: 0.3,
+                pointRadius: 4,
+                pointBackgroundColor: '#ff4747'
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    suggestedMin: 0,
+                    suggestedMax: 40,
+                    ticks: { color: '#fff' }
+                },
+                x: {
+                    ticks: { color: '#fff' }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: '#fff' }
+                }
+            }
+        }
+    });
+</script>
+
+
+
+
+</body>
+</html>

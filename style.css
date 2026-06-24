@@ -1,0 +1,552 @@
+/* PAGE D’ACCUEIL */
+body.home {
+    background: linear-gradient(135deg, #1e1e1e, #3a3a3a);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #ddd;
+}
+
+.btn-big {
+    display: inline-block;
+    padding: 18px 40px;
+    background: #ff4747;
+    color: white;
+    font-size: 1.3rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-big:hover {
+    background: #ff2f2f;
+    transform: scale(1.05);
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 20px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 10px;
+    width: 280px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+.feature h2 {
+    margin-bottom: 10px;
+}
+/* RESPONSIVE DESIGN */
+
+/* Écrans moyens (tablettes) */
+@media (max-width: 900px) {
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .features {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature {
+        width: 90%;
+    }
+}
+
+/* Petits écrans (téléphones) */
+@media (max-width: 600px) {
+    .hero {
+        padding: 80px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .btn-big {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+    }
+}
+
+
+/* PAGE DES MODES DIFFFERENTS */
+body.test-page {
+    background: linear-gradient(135deg, #1e1e1e, #3a3a3a);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.test-header {
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+.test-header h1 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+
+.test-header p {
+    color: #ddd;
+    font-size: 1.1rem;
+}
+
+.mode-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+}
+
+.mode-card {
+    width: 280px;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+    transition: 0.25s;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.mode-card:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.15);
+}
+
+.mode-card h2 {
+    margin-bottom: 10px;
+}
+
+/* Couleurs spécifiques */
+.mode-card.exam {
+    border-left: 6px solid #ff4747;
+}
+
+.mode-card.learning {
+    border-left: 6px solid #4caf50;
+}
+
+.mode-card.external {
+    border-left: 6px solid #2196f3;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .test-header h1 {
+        font-size: 2rem;
+    }
+
+    .mode-card {
+        width: 90%;
+    }
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    background: rgba(0,0,0,0.4);
+    padding: 15px 20px;
+    display: flex;
+    gap: 25px;
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: 0.2s;
+}
+
+.navbar a:hover {
+    color: #ff4747;
+    transform: scale(1.05);
+}
+
+/* Responsive navbar */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+    }
+}
+/* PAGE EXAMEN & APPRENTISSAGE */
+.exam-container, .learning-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+}
+
+.exam-box, .learning-box {
+    width: 300px;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    transition: 0.25s;
+}
+
+.exam-box:hover, .learning-box:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.15);
+}
+
+@media (max-width: 700px) {
+    .exam-box, .learning-box {
+        width: 90%;
+    }
+}
+/* PAGE EXAMEN - DESIGN MODERNE */
+
+.exam-header {
+    text-align: center;
+    padding: 60px 20px 30px;
+}
+
+.exam-header h1 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+
+.exam-header p {
+    color: #ddd;
+    font-size: 1.1rem;
+}
+
+/* Layout général */
+.exam-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 30px;
+    padding: 40px 20px;
+}
+
+.exam-timer, .exam-question, .exam-answers, .exam-progress {
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+}
+
+/* Minuteur */
+.timer-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Question */
+.question-text {
+    margin-top: 10px;
+    font-size: 1.2rem;
+}
+
+/* Réponses */
+.answers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.answer-btn {
+    padding: 12px;
+    background: #2c2c2c;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.answer-btn:hover {
+    background: #ff4747;
+    transform: scale(1.03);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .exam-layout {
+        grid-template-columns: 1fr;
+    }
+}
+.final-screen {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    margin-top: 40px;
+}
+
+.final-screen h1 {
+    font-size: 3rem;
+    color: #ff4747;
+    margin: 10px 0;
+}
+
+.final-message {
+    font-size: 1.2rem;
+    margin-top: 15px;
+    color: #ddd;
+}
+
+.retry-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #ff4747;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.retry-btn:hover {
+    background: #ff2f2f;
+    transform: scale(1.05);
+}
+
+/* GROS BOUTON INSCRIPTION */
+.big-button-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.big-button {
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    padding: 20px;
+    background: #ff4747;
+    color: white;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.big-button:hover {
+    background: #ff2f2f;
+    transform: scale(1.03);
+}
+
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #ccc;
+}
+
+
+/* PAGE STATISTIQUES */
+
+.stats-header {
+    text-align: center;
+    padding: 60px 20px 30px;
+}
+
+.stats-header h1 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+
+.stats-header p {
+    color: #ddd;
+    font-size: 1.1rem;
+}
+
+/* Grille des cartes */
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    width: 260px;
+    padding: 25px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+    color: white;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    margin-top: 10px;
+    color: #ff4747;
+}
+
+/* Graphique */
+.stats-graph {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+.graph-placeholder {
+    height: 250px;
+    background: rgba(255,255,255,0.05);
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #bbb;
+    font-size: 1.2rem;
+    margin-top: 15px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .stat-card {
+        width: 90%;
+    }
+}
+/* PAGE STATISTIQUES */
+
+.stats-header {
+    text-align: center;
+    padding: 60px 20px 30px;
+}
+
+.stats-header h1 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+
+.stats-header p {
+    color: #ddd;
+    font-size: 1.1rem;
+}
+
+/* Grille des cartes */
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    width: 260px;
+    padding: 25px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+    color: white;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    margin-top: 10px;
+    color: #ff4747;
+}
+
+/* Graphique */
+.stats-graph {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+.graph-placeholder {
+    height: 250px;
+    background: rgba(255,255,255,0.05);
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #bbb;
+    font-size: 1.2rem;
+    margin-top: 15px;
+}
+#scoreChart {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 12px;
+}
+.question-image {
+    width: 200px;
+    margin: 20px auto;
+    display: block;
+}
+.correction-card {
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    margin-bottom: 20px;
+    color: white;
+}
+
+.correction-card h2 {
+    margin-bottom: 10px;
+}
+
+.correction-card img {
+    width: 180px;
+    display: block;
+    margin: 15px 0;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="icon" type="image/png" href="GT2RS.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrections - Code de la Route</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="test-page">
+
+    <nav class="navbar">
+        <a href="index.html">Accueil</a>
+        <a href="test2.html">Test</a>
+        <a href="stats.html">Statistiques</a>
+    </nav>
+
+    <header class="stats-header">
+        <h1>Corrections de l'examen</h1>
+        <p>Voici toutes les questions avec tes réponses</p>
+    </header>
+
+    <main id="corrections-list" style="padding:20px;"></main>
+
+    <footer>
+        <p>© 2026 - Révisions Code de la Route</p>
+    </footer>
+
+    <script>
+        const questions = JSON.parse(localStorage.getItem("lastExamQuestions")) || [];
+        const answers = JSON.parse(localStorage.getItem("lastExamAnswers")) || [];
+
+        const container = document.getElementById("corrections-list");
+
+        questions.forEach((q, i) => {
+            const user = answers[i];
+            const correct = q.correct;
+
+            container.innerHTML += `
+                <div class="correction-card">
+                    <h2>Question ${i+1}</h2>
+                    <p>${q.question}</p>
+
+                    ${q.image ? `<img src="${q.image}" class="question-image">` : ""}
+
+                    <p><strong>Ta réponse :</strong> 
+                        <span style="color:${user === correct ? 'lightgreen' : 'red'};">
+                            ${q.answers[user] ?? "Aucune réponse"}
+                        </span>
+                    </p>
+
+                    <p><strong>Bonne réponse :</strong> 
+                        <span style="color:lightgreen;">
+                            ${q.answers[correct]}
+                        </span>
+                    </p>
+                </div>
+                <hr style="opacity:0.2;margin:20px 0;">
+            `;
+        });
+    </script>
+
+</body>
+</html>
